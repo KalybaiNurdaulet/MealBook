@@ -1,0 +1,19 @@
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcscmblueprint
+*.xccheckout
+
+# macOS
+.DS_Store
+
+# Swift Package Manager (Package.resolved IS committed)
+.build/
+.swiftpm/
+
+# Build and test artifacts
+*.xcresult
+*.ipa
+*.dSYM.zip
+*.dSYM

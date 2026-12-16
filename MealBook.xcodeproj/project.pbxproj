@@ -6,15 +6,38 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A04275B130D2900000B2FFAA /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = A04275B230D2900000B2FFAA /* Kingfisher */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A04275A130D2900000B2FFAA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A042755B30D2857A00B2FFAA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A042756230D2857A00B2FFAA;
+			remoteInfo = MealBook;
+		};
+		A04275A230D2900000B2FFAA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A042755B30D2857A00B2FFAA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A042756230D2857A00B2FFAA;
+			remoteInfo = MealBook;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		A042756330D2857A00B2FFAA /* MealBook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealBook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A042757F30D287AB00B2FFAA /* MealBookTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MealBookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A042758A30D287AC00B2FFAA /* MealBookUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MealBookUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		A042757530D2857B00B2FFAA /* Exceptions for "MealBook" folder in "MealBook" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				App/Info.plist,
 			);
 			target = A042756230D2857A00B2FFAA /* MealBook */;
 		};
@@ -29,10 +52,31 @@
 			path = MealBook;
 			sourceTree = "<group>";
 		};
+		A042758030D287AB00B2FFAA /* MealBookTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MealBookTests;
+			sourceTree = "<group>";
+		};
+		A042758B30D287AC00B2FFAA /* MealBookUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MealBookUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		A042756030D2857A00B2FFAA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				A04275B130D2900000B2FFAA /* Kingfisher in Frameworks */,
+			);
+		};
+		A042757C30D287AB00B2FFAA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		A042758730D287AC00B2FFAA /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
 			);
@@ -44,6 +88,8 @@
 			isa = PBXGroup;
 			children = (
 				A042756530D2857A00B2FFAA /* MealBook */,
+				A042758030D287AB00B2FFAA /* MealBookTests */,
+				A042758B30D287AC00B2FFAA /* MealBookUITests */,
 				A042756430D2857A00B2FFAA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -52,6 +98,8 @@
 			isa = PBXGroup;
 			children = (
 				A042756330D2857A00B2FFAA /* MealBook.app */,
+				A042757F30D287AB00B2FFAA /* MealBookTests.xctest */,
+				A042758A30D287AC00B2FFAA /* MealBookUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,9 +121,54 @@
 				A042756530D2857A00B2FFAA /* MealBook */,
 			);
 			name = MealBook;
+			packageProductDependencies = (
+				A04275B230D2900000B2FFAA /* Kingfisher */,
+			);
 			productName = MealBook;
 			productReference = A042756330D2857A00B2FFAA /* MealBook.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A042757E30D287AB00B2FFAA /* MealBookTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A042758330D287AB00B2FFAA /* Build configuration list for PBXNativeTarget "MealBookTests" */;
+			buildPhases = (
+				A042757B30D287AB00B2FFAA /* Sources */,
+				A042757C30D287AB00B2FFAA /* Frameworks */,
+				A042757D30D287AB00B2FFAA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A04275A330D2900000B2FFAA /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A042758030D287AB00B2FFAA /* MealBookTests */,
+			);
+			name = MealBookTests;
+			productName = MealBookTests;
+			productReference = A042757F30D287AB00B2FFAA /* MealBookTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A042758930D287AC00B2FFAA /* MealBookUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A042758E30D287AC00B2FFAA /* Build configuration list for PBXNativeTarget "MealBookUITests" */;
+			buildPhases = (
+				A042758630D287AC00B2FFAA /* Sources */,
+				A042758730D287AC00B2FFAA /* Frameworks */,
+				A042758830D287AC00B2FFAA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A04275A430D2900000B2FFAA /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A042758B30D287AC00B2FFAA /* MealBookUITests */,
+			);
+			name = MealBookUITests;
+			productName = MealBookUITests;
+			productReference = A042758A30D287AC00B2FFAA /* MealBookUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -90,6 +183,14 @@
 					A042756230D2857A00B2FFAA = {
 						CreatedOnToolsVersion = 27.0;
 					};
+					A042757E30D287AB00B2FFAA = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = A042756230D2857A00B2FFAA;
+					};
+					A042758930D287AC00B2FFAA = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = A042756230D2857A00B2FFAA;
+					};
 				};
 			};
 			buildConfigurationList = A042755E30D2857A00B2FFAA /* Build configuration list for PBXProject "MealBook" */;
@@ -101,18 +202,33 @@
 			);
 			mainGroup = A042755A30D2857A00B2FFAA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A04275B330D2900000B2FFAA /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A042756430D2857A00B2FFAA /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				A042756230D2857A00B2FFAA /* MealBook */,
+				A042757E30D287AB00B2FFAA /* MealBookTests */,
+				A042758930D287AC00B2FFAA /* MealBookUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A042756130D2857A00B2FFAA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		A042757D30D287AB00B2FFAA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		A042758830D287AC00B2FFAA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -125,7 +241,30 @@
 			files = (
 			);
 		};
+		A042757B30D287AB00B2FFAA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		A042758630D287AC00B2FFAA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A04275A330D2900000B2FFAA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A042756230D2857A00B2FFAA /* MealBook */;
+			targetProxy = A04275A130D2900000B2FFAA /* PBXContainerItemProxy */;
+		};
+		A04275A430D2900000B2FFAA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A042756230D2857A00B2FFAA /* MealBook */;
+			targetProxy = A04275A230D2900000B2FFAA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A042757730D2857B00B2FFAA /* Debug configuration for PBXNativeTarget "MealBook" */ = {
@@ -135,13 +274,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4S2H95A2M3;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MealBook/Info.plist;
+				INFOPLIST_FILE = MealBook/App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MealBook;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -151,11 +292,10 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -166,13 +306,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4S2H95A2M3;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MealBook/Info.plist;
+				INFOPLIST_FILE = MealBook/App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MealBook;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -182,11 +324,10 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -242,7 +383,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -299,13 +440,103 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A042758430D287AB00B2FFAA /* Debug configuration for PBXNativeTarget "MealBookTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurik.BUKA.MealBookTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MealBook.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MealBook";
+			};
+			name = Debug;
+		};
+		A042758530D287AB00B2FFAA /* Release configuration for PBXNativeTarget "MealBookTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurik.BUKA.MealBookTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MealBook.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MealBook";
+			};
+			name = Release;
+		};
+		A042758F30D287AC00B2FFAA /* Debug configuration for PBXNativeTarget "MealBookUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurik.BUKA.MealBookUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = MealBook;
+			};
+			name = Debug;
+		};
+		A042759030D287AC00B2FFAA /* Release configuration for PBXNativeTarget "MealBookUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurik.BUKA.MealBookUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = MealBook;
 			};
 			name = Release;
 		};
@@ -328,7 +559,42 @@
 			);
 			defaultConfigurationName = Release;
 		};
+		A042758330D287AB00B2FFAA /* Build configuration list for PBXNativeTarget "MealBookTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A042758430D287AB00B2FFAA /* Debug configuration for PBXNativeTarget "MealBookTests" */,
+				A042758530D287AB00B2FFAA /* Release configuration for PBXNativeTarget "MealBookTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		A042758E30D287AC00B2FFAA /* Build configuration list for PBXNativeTarget "MealBookUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A042758F30D287AC00B2FFAA /* Debug configuration for PBXNativeTarget "MealBookUITests" */,
+				A042759030D287AC00B2FFAA /* Release configuration for PBXNativeTarget "MealBookUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A04275B330D2900000B2FFAA /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A04275B230D2900000B2FFAA /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A04275B330D2900000B2FFAA /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A042755B30D2857A00B2FFAA /* Project object */;
 	validationLevel = 1;
