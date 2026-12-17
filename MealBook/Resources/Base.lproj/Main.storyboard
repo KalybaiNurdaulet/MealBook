@@ -1,0 +1,1656 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="d72-e5-ee9">
+  <device id="retina6_12" orientation="portrait" appearance="light"/>
+  <dependencies>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+    <capability name="Image references" minToolsVersion="12.0"/>
+    <capability name="Named colors" minToolsVersion="9.0"/>
+    <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+    <capability name="System colors in document resources" minToolsVersion="11.0"/>
+    <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+  </dependencies>
+  <scenes>
+    <scene sceneID="25e-f3-c2f">
+      <objects>
+        <navigationController id="d72-e5-ee9" sceneMemberID="viewController">
+          <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="99d-70-cdd">
+            <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+            <autoresizingMask key="autoresizingMask"/>
+          </navigationBar>
+          <connections>
+            <segue destination="953-35-9d4" kind="relationship" id="6aa-6a-2e9" relationship="rootViewController"/>
+          </connections>
+        </navigationController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="379-cf-bfa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="-700" y="0"/>
+    </scene>
+    <scene sceneID="493-35-677">
+      <objects>
+        <viewController id="953-35-9d4" customClass="RecipesViewController" customModule="MealBook" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="bc1-26-3ca">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Powered by TheMealDB" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9b4-bb-b1c">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                <color key="textColor" name="MBTextSecondary"/>
+                <nil key="highlightedColor"/>
+              </label>
+              <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="2ba-54-ee3">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <segments>
+                  <segment title="Chicken"/>
+                  <segment title="Beef"/>
+                  <segment title="Seafood"/>
+                  <segment title="Dessert"/>
+                </segments>
+                <color key="backgroundColor" name="MBChip"/>
+                <constraints>
+                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="0d1-2c-d41"/>
+                </constraints>
+                <connections>
+                  <action selector="categoryChanged:" destination="953-35-9d4" eventType="valueChanged" id="3c6-13-061"/>
+                </connections>
+              </segmentedControl>
+              <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="ebc-08-75b">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <connections>
+                  <outlet property="dataSource" destination="953-35-9d4" id="54e-55-f2a"/>
+                  <outlet property="delegate" destination="953-35-9d4" id="6c4-05-ccc"/>
+                </connections>
+              </tableView>
+              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="578-d0-9d1">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <subviews>
+                  <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" animating="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="16c-13-4fe">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                  </activityIndicatorView>
+                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Loading recipes…" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e23-81-32d">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                    <color key="textColor" name="MBTextSecondary"/>
+                    <nil key="highlightedColor"/>
+                  </label>
+                </subviews>
+              </stackView>
+              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="e5a-44-519">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <subviews>
+                  <view contentMode="scaleToFill" customClass="CircleView" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="ffe-24-e0a">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <subviews>
+                      <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="5ba-c1-0d1">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <imageReference key="image" image="wifi.slash" catalog="system"/>
+                        <color key="tintColor" name="MBAccent"/>
+                        <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large"/>
+                        <constraints>
+                          <constraint firstAttribute="width" constant="32" id="465-ae-2b1"/>
+                          <constraint firstAttribute="height" constant="32" id="ce8-8a-fbe"/>
+                        </constraints>
+                      </imageView>
+                    </subviews>
+                    <color key="backgroundColor" name="MBAccentSoft"/>
+                    <constraints>
+                      <constraint firstAttribute="width" constant="64" id="0c5-3a-81e"/>
+                      <constraint firstAttribute="height" constant="64" id="0c6-f0-967"/>
+                      <constraint firstItem="5ba-c1-0d1" firstAttribute="centerX" secondItem="ffe-24-e0a" secondAttribute="centerX" id="5fb-f4-88d"/>
+                      <constraint firstItem="5ba-c1-0d1" firstAttribute="centerY" secondItem="ffe-24-e0a" secondAttribute="centerY" id="6a4-2e-816"/>
+                    </constraints>
+                  </view>
+                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Couldn't load recipes" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="206-65-378">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                    <color key="textColor" name="MBTextPrimary"/>
+                    <nil key="highlightedColor"/>
+                  </label>
+                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Check your internet connection and try again." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="01e-9f-b3a">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                    <color key="textColor" name="MBTextSecondary"/>
+                    <nil key="highlightedColor"/>
+                  </label>
+                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="35d-74-91d">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <state key="normal" title="Try again"/>
+                    <constraints>
+                      <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="140" id="891-d7-cc9"/>
+                      <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="595-9c-19c"/>
+                    </constraints>
+                    <connections>
+                      <action selector="retryTapped:" destination="953-35-9d4" eventType="touchUpInside" id="936-92-ed9"/>
+                    </connections>
+                  </button>
+                </subviews>
+              </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="e8e-f7-57c"/>
+            <color key="backgroundColor" name="MBBackground"/>
+            <constraints>
+              <constraint firstItem="9b4-bb-b1c" firstAttribute="top" secondItem="e8e-f7-57c" secondAttribute="top" constant="4" id="58a-c2-2cc"/>
+              <constraint firstItem="9b4-bb-b1c" firstAttribute="leading" secondItem="e8e-f7-57c" secondAttribute="leading" constant="20" id="915-eb-e86"/>
+              <constraint firstItem="e8e-f7-57c" firstAttribute="trailing" secondItem="9b4-bb-b1c" secondAttribute="trailing" constant="20" id="a80-16-7e4"/>
+              <constraint firstItem="2ba-54-ee3" firstAttribute="top" secondItem="9b4-bb-b1c" secondAttribute="bottom" constant="12" id="ba1-70-ff2"/>
+              <constraint firstItem="2ba-54-ee3" firstAttribute="leading" secondItem="e8e-f7-57c" secondAttribute="leading" constant="20" id="473-eb-ef3"/>
+              <constraint firstItem="e8e-f7-57c" firstAttribute="trailing" secondItem="2ba-54-ee3" secondAttribute="trailing" constant="20" id="b50-9c-0f3"/>
+              <constraint firstItem="ebc-08-75b" firstAttribute="top" secondItem="2ba-54-ee3" secondAttribute="bottom" constant="8" id="1ac-e6-a5a"/>
+              <constraint firstItem="ebc-08-75b" firstAttribute="leading" secondItem="bc1-26-3ca" secondAttribute="leading" id="213-44-43b"/>
+              <constraint firstItem="bc1-26-3ca" firstAttribute="trailing" secondItem="ebc-08-75b" secondAttribute="trailing" id="6ce-b4-1a8"/>
+              <constraint firstItem="bc1-26-3ca" firstAttribute="bottom" secondItem="ebc-08-75b" secondAttribute="bottom" id="704-d5-a6c"/>
+              <constraint firstItem="578-d0-9d1" firstAttribute="centerX" secondItem="ebc-08-75b" secondAttribute="centerX" id="1ba-2b-4ad"/>
+              <constraint firstItem="578-d0-9d1" firstAttribute="centerY" secondItem="ebc-08-75b" secondAttribute="centerY" id="a8a-4c-547"/>
+              <constraint firstItem="e5a-44-519" firstAttribute="centerY" secondItem="ebc-08-75b" secondAttribute="centerY" id="25c-dd-18f"/>
+              <constraint firstItem="e5a-44-519" firstAttribute="leading" secondItem="e8e-f7-57c" secondAttribute="leading" constant="32" id="a6b-e1-f8d"/>
+              <constraint firstItem="e8e-f7-57c" firstAttribute="trailing" secondItem="e5a-44-519" secondAttribute="trailing" constant="32" id="a40-2f-644"/>
+            </constraints>
+          </view>
+          <navigationItem key="navigationItem" title="Recipes" largeTitleDisplayMode="always" id="ece-9f-487">
+            <rightBarButtonItems>
+              <barButtonItem image="person" catalog="system" id="c13-32-991">
+                <connections>
+                  <segue destination="7d9-74-81b" kind="show" identifier="showProfile" id="9b1-00-2ea"/>
+                </connections>
+              </barButtonItem>
+              <barButtonItem image="cart" catalog="system" id="8c5-65-d0c">
+                <connections>
+                  <segue destination="b2f-e4-40c" kind="show" identifier="showShoppingList" id="c2b-0c-118"/>
+                </connections>
+              </barButtonItem>
+            </rightBarButtonItems>
+          </navigationItem>
+          <connections>
+            <outlet property="subtitleLabel" destination="9b4-bb-b1c" id="1b7-ec-693"/>
+            <outlet property="categoryControl" destination="2ba-54-ee3" id="5b1-0a-03f"/>
+            <outlet property="tableView" destination="ebc-08-75b" id="cda-c3-c87"/>
+            <outlet property="loadingView" destination="578-d0-9d1" id="cd7-52-1c0"/>
+            <outlet property="loadingLabel" destination="e23-81-32d" id="915-e0-158"/>
+            <outlet property="activityIndicator" destination="16c-13-4fe" id="dae-25-d5c"/>
+            <outlet property="errorView" destination="e5a-44-519" id="0c0-7c-b5d"/>
+            <outlet property="errorTitleLabel" destination="206-65-378" id="0c0-77-210"/>
+            <outlet property="errorMessageLabel" destination="01e-9f-b3a" id="780-57-2f6"/>
+            <outlet property="retryButton" destination="35d-74-91d" id="263-82-6b5"/>
+            <outlet property="profileBarButton" destination="c13-32-991" id="a50-2b-4f2"/>
+            <outlet property="cartBarButton" destination="8c5-65-d0c" id="7cb-63-aef"/>
+            <segue destination="951-da-6b7" kind="show" identifier="showMealDetail" id="688-a0-2e5"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="1d4-d9-37b" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="0" y="0"/>
+    </scene>
+    <scene sceneID="ec1-35-2eb">
+      <objects>
+        <viewController storyboardIdentifier="MealDetail" id="951-da-6b7" customClass="MealDetailViewController" customModule="MealBook" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="c44-08-870">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="691-ac-ec6">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <subviews>
+                  <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="d00-90-1dc">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <subviews>
+                      <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="f29-04-f8f">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <color key="backgroundColor" name="MBImagePlaceholder"/>
+                        <constraints>
+                          <constraint firstAttribute="height" constant="320" id="192-ea-3d3"/>
+                        </constraints>
+                      </imageView>
+                      <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="19e-3e-cae">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <subviews>
+                          <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="1f8-8f-b51">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Teriyaki Chicken Casserole" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e33-c1-fac">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                <color key="textColor" name="MBTextPrimary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="7b4-8a-e5e">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <subviews>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Tag" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" customClass="ChipLabel" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="b4b-a3-bda">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                    <color key="textColor" name="MBGreen"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Tag" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" customClass="ChipLabel" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="9cd-08-cf3">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                    <color key="textColor" name="MBGreen"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Tag" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" customClass="ChipLabel" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="3eb-54-88b">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                    <color key="textColor" name="MBGreen"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Tag" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" customClass="ChipLabel" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="02e-dd-e68">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                    <color key="textColor" name="MBGreen"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7a4-8c-277">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                  </view>
+                                </subviews>
+                              </stackView>
+                              <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="9c0-11-725">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <subviews>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="251" text="~45 min" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" customClass="ChipLabel" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="905-e6-0c5">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                    <color key="textColor" name="MBAccent"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="251" text="Medium" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" customClass="ChipLabel" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="6ae-f2-63d">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                    <color key="textColor" name="MBAccent"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3db-ac-818">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                  </view>
+                                </subviews>
+                              </stackView>
+                              <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="a21-c3-1a2">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                              </activityIndicatorView>
+                              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="22e-9c-eed">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <subviews>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Couldn't load this recipe." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="adc-68-904">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                    <color key="textColor" name="MBTextSecondary"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="189-47-e36">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <state key="normal" title="Try again"/>
+                                    <constraints>
+                                      <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="140" id="23b-b0-0fa"/>
+                                      <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="039-ce-f0a"/>
+                                    </constraints>
+                                    <connections>
+                                      <action selector="retryTapped:" destination="951-da-6b7" eventType="touchUpInside" id="9fe-aa-d93"/>
+                                    </connections>
+                                  </button>
+                                </subviews>
+                              </stackView>
+                              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="bcb-c0-f5c">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <subviews>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingredients" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="69e-e9-260">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                    <color key="textColor" name="MBTextPrimary"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tap what you already have to cross it out." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="00d-58-5cd">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                    <color key="textColor" name="MBTextSecondary"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="1" customClass="IngredientChecklistView" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="da6-2e-21f">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <color key="backgroundColor" name="MBDivider"/>
+                                  </stackView>
+                                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="320-58-ab3">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <state key="normal" title="Add missing to shopping list"/>
+                                    <constraints>
+                                      <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="863-0a-a19"/>
+                                    </constraints>
+                                    <connections>
+                                      <action selector="addToCartTapped:" destination="951-da-6b7" eventType="touchUpInside" id="2d9-32-afe"/>
+                                    </connections>
+                                  </button>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Instructions" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d42-9b-50b">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                    <color key="textColor" name="MBTextPrimary"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Instructions" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cb0-df-8b2">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                    <color key="textColor" name="MBTextSecondary"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="2fb-6e-65b">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <subviews>
+                                      <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7e9-43-b34">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                        <state key="normal" title="Start cooking"/>
+                                        <constraints>
+                                          <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="1e7-3b-f70"/>
+                                        </constraints>
+                                        <connections>
+                                          <segue destination="739-b1-f3a" kind="presentation" identifier="startCooking" modalPresentationStyle="fullScreen" id="e86-7f-400"/>
+                                        </connections>
+                                      </button>
+                                      <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fb2-d8-b2b">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                        <state key="normal" title="Rate this recipe"/>
+                                        <constraints>
+                                          <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="36f-49-b88"/>
+                                        </constraints>
+                                        <connections>
+                                          <segue destination="679-42-503" kind="presentation" identifier="rateRecipe" modalPresentationStyle="pageSheet" id="668-62-a3b"/>
+                                        </connections>
+                                      </button>
+                                    </subviews>
+                                  </stackView>
+                                  <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="092-c5-67f">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <subviews>
+                                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You may also like" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ce6-b1-6ef">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                        <color key="textColor" name="MBTextPrimary"/>
+                                        <nil key="highlightedColor"/>
+                                      </label>
+                                      <collectionView clipsSubviews="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="2f3-32-caa">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="12" minimumInteritemSpacing="12" id="e37-b0-fe5">
+                                          <size key="itemSize" width="150" height="200"/>
+                                          <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                          <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                          <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                        </collectionViewFlowLayout>
+                                        <cells>
+                                          <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="RecommendationCell" id="ff7-86-48b" customClass="RecommendationCell" customModule="MealBook" customModuleProvider="target">
+                                            <rect key="frame" x="0.0" y="0.0" width="150" height="200"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="014-cb-4d4">
+                                              <rect key="frame" x="0.0" y="0.0" width="150" height="200"/>
+                                              <autoresizingMask key="autoresizingMask"/>
+                                              <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="b9d-52-d2d">
+                                                  <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                  <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="927-5b-f00">
+                                                      <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                      <color key="backgroundColor" name="MBImagePlaceholder"/>
+                                                      <constraints>
+                                                        <constraint firstAttribute="height" constant="100" id="bd0-5f-a88"/>
+                                                      </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Teriyaki Chicken Casserole" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0b9-db-c33">
+                                                      <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                      <fontDescription key="fontDescription" style="UICTFontTextStyleSubheadline"/>
+                                                      <color key="textColor" name="MBTextPrimary"/>
+                                                      <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You like Japanese food" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8f5-a7-99e">
+                                                      <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                      <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                      <color key="textColor" name="MBTextSecondary"/>
+                                                      <nil key="highlightedColor"/>
+                                                    </label>
+                                                  </subviews>
+                                                </stackView>
+                                              </subviews>
+                                              <constraints>
+                                                <constraint firstItem="b9d-52-d2d" firstAttribute="top" secondItem="014-cb-4d4" secondAttribute="top" id="97b-25-cfb"/>
+                                                <constraint firstItem="b9d-52-d2d" firstAttribute="leading" secondItem="014-cb-4d4" secondAttribute="leading" id="073-b6-ede"/>
+                                                <constraint firstItem="014-cb-4d4" firstAttribute="trailing" secondItem="b9d-52-d2d" secondAttribute="trailing" id="7d1-69-f4d"/>
+                                                <constraint firstItem="014-cb-4d4" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="b9d-52-d2d" secondAttribute="bottom" id="587-70-a02"/>
+                                              </constraints>
+                                            </collectionViewCellContentView>
+                                            <connections>
+                                              <outlet property="imageView" destination="927-5b-f00" id="bb6-4d-3e3"/>
+                                              <outlet property="nameLabel" destination="0b9-db-c33" id="c3b-29-79a"/>
+                                              <outlet property="reasonLabel" destination="8f5-a7-99e" id="a7c-34-3fd"/>
+                                            </connections>
+                                          </collectionViewCell>
+                                        </cells>
+                                        <constraints>
+                                          <constraint firstAttribute="height" constant="200" id="880-6c-a8d"/>
+                                        </constraints>
+                                      </collectionView>
+                                    </subviews>
+                                  </stackView>
+                                </subviews>
+                              </stackView>
+                            </subviews>
+                          </stackView>
+                        </subviews>
+                        <color key="backgroundColor" name="MBBackground"/>
+                        <constraints>
+                          <constraint firstItem="1f8-8f-b51" firstAttribute="top" secondItem="19e-3e-cae" secondAttribute="top" constant="24" id="5f4-30-64f"/>
+                          <constraint firstItem="1f8-8f-b51" firstAttribute="leading" secondItem="19e-3e-cae" secondAttribute="leading" constant="20" id="419-3b-43e"/>
+                          <constraint firstItem="19e-3e-cae" firstAttribute="trailing" secondItem="1f8-8f-b51" secondAttribute="trailing" constant="20" id="cea-3a-cde"/>
+                          <constraint firstItem="19e-3e-cae" firstAttribute="bottom" secondItem="1f8-8f-b51" secondAttribute="bottom" constant="24" id="ce7-58-cee"/>
+                        </constraints>
+                      </view>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                      <constraint firstItem="f29-04-f8f" firstAttribute="top" secondItem="d00-90-1dc" secondAttribute="top" id="578-cc-092"/>
+                      <constraint firstItem="f29-04-f8f" firstAttribute="leading" secondItem="d00-90-1dc" secondAttribute="leading" id="e86-4a-608"/>
+                      <constraint firstItem="d00-90-1dc" firstAttribute="trailing" secondItem="f29-04-f8f" secondAttribute="trailing" id="d69-00-60d"/>
+                      <constraint firstItem="19e-3e-cae" firstAttribute="top" secondItem="f29-04-f8f" secondAttribute="bottom" constant="-28" id="426-27-750"/>
+                      <constraint firstItem="19e-3e-cae" firstAttribute="leading" secondItem="d00-90-1dc" secondAttribute="leading" id="fc2-d5-152"/>
+                      <constraint firstItem="d00-90-1dc" firstAttribute="trailing" secondItem="19e-3e-cae" secondAttribute="trailing" id="282-33-746"/>
+                      <constraint firstItem="d00-90-1dc" firstAttribute="bottom" secondItem="19e-3e-cae" secondAttribute="bottom" id="48b-b5-373"/>
+                    </constraints>
+                  </view>
+                </subviews>
+                <constraints>
+                  <constraint firstItem="d00-90-1dc" firstAttribute="top" secondItem="354-65-130" secondAttribute="top" id="c0e-f9-b6f"/>
+                  <constraint firstItem="d00-90-1dc" firstAttribute="leading" secondItem="354-65-130" secondAttribute="leading" id="9ae-31-cc0"/>
+                  <constraint firstItem="354-65-130" firstAttribute="trailing" secondItem="d00-90-1dc" secondAttribute="trailing" id="8c7-56-5e0"/>
+                  <constraint firstItem="354-65-130" firstAttribute="bottom" secondItem="d00-90-1dc" secondAttribute="bottom" id="ec7-db-908"/>
+                  <constraint firstItem="d00-90-1dc" firstAttribute="width" secondItem="ce4-fa-e0b" secondAttribute="width" id="c4f-f0-e29"/>
+                </constraints>
+                <viewLayoutGuide key="contentLayoutGuide" id="354-65-130"/>
+                <viewLayoutGuide key="frameLayoutGuide" id="ce4-fa-e0b"/>
+              </scrollView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="a28-6c-7be"/>
+            <color key="backgroundColor" name="MBBackground"/>
+            <constraints>
+              <constraint firstItem="691-ac-ec6" firstAttribute="top" secondItem="c44-08-870" secondAttribute="top" id="5a2-ec-31f"/>
+              <constraint firstItem="691-ac-ec6" firstAttribute="leading" secondItem="c44-08-870" secondAttribute="leading" id="015-48-eab"/>
+              <constraint firstItem="c44-08-870" firstAttribute="trailing" secondItem="691-ac-ec6" secondAttribute="trailing" id="82c-fa-f3f"/>
+              <constraint firstItem="a28-6c-7be" firstAttribute="bottom" secondItem="691-ac-ec6" secondAttribute="bottom" id="27d-79-ee9"/>
+            </constraints>
+          </view>
+          <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="a36-f1-af9">
+            <barButtonItem key="rightBarButtonItem" image="heart" catalog="system" id="6a9-ba-3c2">
+              <connections>
+                <action selector="favoriteTapped:" destination="951-da-6b7" id="c9f-34-bb9"/>
+              </connections>
+            </barButtonItem>
+          </navigationItem>
+          <connections>
+            <outlet property="heroImageView" destination="f29-04-f8f" id="f2c-93-898"/>
+            <outlet property="sheetView" destination="19e-3e-cae" id="c1b-e2-f40"/>
+            <outlet property="titleLabel" destination="e33-c1-fac" id="3a8-0d-fc3"/>
+            <outlet property="categoryChip" destination="b4b-a3-bda" id="055-33-436"/>
+            <outlet property="areaChip" destination="9cd-08-cf3" id="aa6-c6-574"/>
+            <outlet property="ratingChip" destination="3eb-54-88b" id="bc8-56-790"/>
+            <outlet property="cookedChip" destination="02e-dd-e68" id="ce3-d4-85c"/>
+            <outlet property="loadingIndicator" destination="a21-c3-1a2" id="7ed-4e-00e"/>
+            <outlet property="errorView" destination="22e-9c-eed" id="943-f7-09a"/>
+            <outlet property="errorLabel" destination="adc-68-904" id="f2a-c9-d49"/>
+            <outlet property="retryButton" destination="189-47-e36" id="b0e-0f-303"/>
+            <outlet property="detailsView" destination="bcb-c0-f5c" id="67a-8d-384"/>
+            <outlet property="ingredientsTitleLabel" destination="69e-e9-260" id="fde-54-768"/>
+            <outlet property="ingredientsStackView" destination="da6-2e-21f" id="278-c2-05e"/>
+            <outlet property="instructionsTitleLabel" destination="d42-9b-50b" id="10c-ba-d63"/>
+            <outlet property="instructionsLabel" destination="cb0-df-8b2" id="f07-50-15f"/>
+            <outlet property="startCookingButton" destination="7e9-43-b34" id="874-09-f9f"/>
+            <outlet property="rateButton" destination="fb2-d8-b2b" id="5ae-d9-518"/>
+            <outlet property="favoriteButton" destination="6a9-ba-3c2" id="15a-f1-85a"/>
+            <outlet property="timeChip" destination="905-e6-0c5" id="d7a-0e-77d"/>
+            <outlet property="difficultyChip" destination="6ae-f2-63d" id="0d4-5e-22f"/>
+            <outlet property="ingredientsHintLabel" destination="00d-58-5cd" id="9c0-92-0ff"/>
+            <outlet property="addToCartButton" destination="320-58-ab3" id="20c-5f-0e7"/>
+            <outlet property="recommendationsView" destination="092-c5-67f" id="e35-47-6fe"/>
+            <outlet property="recommendationsTitleLabel" destination="ce6-b1-6ef" id="348-67-e49"/>
+            <outlet property="recommendationsCollectionView" destination="2f3-32-caa" id="907-bd-da5"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="c27-d1-2ee" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="700" y="0"/>
+    </scene>
+    <scene sceneID="f83-7f-470">
+      <objects>
+        <viewController id="739-b1-f3a" customClass="CookingViewController" customModule="MealBook" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="31f-f0-10d">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7de-5b-3aa">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <state key="normal" title="Close"/>
+                <constraints>
+                  <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="44" id="ef1-1e-390"/>
+                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="a58-e1-7f0"/>
+                </constraints>
+                <connections>
+                  <action selector="closeTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="bda-12-964"/>
+                </connections>
+              </button>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cooking mode" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a2f-8f-1f8">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                <color key="textColor" name="MBTextPrimary"/>
+                <nil key="highlightedColor"/>
+              </label>
+              <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bfc-b1-28a">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <subviews>
+                  <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="2b3-9f-201">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <subviews>
+                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Teriyaki Chicken Casserole" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8ef-96-bcf">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
+                        <color key="textColor" name="MBTextPrimary"/>
+                        <nil key="highlightedColor"/>
+                      </label>
+                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Step 1 of 5" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="529-0b-239">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                        <color key="textColor" name="MBTextSecondary"/>
+                        <nil key="highlightedColor"/>
+                      </label>
+                      <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.2" translatesAutoresizingMaskIntoConstraints="NO" id="a4c-c5-880">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <color key="progressTintColor" name="MBAccent"/>
+                        <color key="trackTintColor" name="MBDivider"/>
+                      </progressView>
+                      <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="f51-15-0a7">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <subviews>
+                          <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="8e3-eb-d87">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="251" text="1" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" customClass="ChipLabel" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="b17-72-2d4">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                <color key="textColor" name="MBCard"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Step text" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a3b-f2-461">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle3"/>
+                                <color key="textColor" name="MBTextPrimary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                            </subviews>
+                          </stackView>
+                        </subviews>
+                        <color key="backgroundColor" name="MBCard"/>
+                        <constraints>
+                          <constraint firstItem="8e3-eb-d87" firstAttribute="top" secondItem="f51-15-0a7" secondAttribute="top" constant="20" id="85c-c6-299"/>
+                          <constraint firstItem="8e3-eb-d87" firstAttribute="leading" secondItem="f51-15-0a7" secondAttribute="leading" constant="20" id="45d-89-f6e"/>
+                          <constraint firstItem="f51-15-0a7" firstAttribute="trailing" secondItem="8e3-eb-d87" secondAttribute="trailing" constant="20" id="6b0-87-e48"/>
+                          <constraint firstItem="f51-15-0a7" firstAttribute="bottom" secondItem="8e3-eb-d87" secondAttribute="bottom" constant="20" id="abc-28-2c2"/>
+                        </constraints>
+                      </view>
+                      <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="38e-e5-bb1">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <subviews>
+                          <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="545-35-261">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Timer · 25 min" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="378-4f-714">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" name="MBTextSecondary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="fae-94-f23">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <subviews>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="25:00" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="600-de-00f">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
+                                    <color key="textColor" name="MBTextPrimary"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2db-a6-a4d">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <state key="normal" title="Start"/>
+                                    <constraints>
+                                      <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="88" id="00b-e0-d7f"/>
+                                      <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="151-97-622"/>
+                                    </constraints>
+                                    <connections>
+                                      <action selector="timerStartTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="8e7-e6-200"/>
+                                    </connections>
+                                  </button>
+                                  <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="94e-3b-6ad">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <state key="normal" title="Reset"/>
+                                    <constraints>
+                                      <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="88" id="21c-81-a0d"/>
+                                      <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="990-57-391"/>
+                                    </constraints>
+                                    <connections>
+                                      <action selector="timerResetTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="d9b-df-44f"/>
+                                    </connections>
+                                  </button>
+                                </subviews>
+                              </stackView>
+                            </subviews>
+                          </stackView>
+                        </subviews>
+                        <color key="backgroundColor" name="MBCard"/>
+                        <constraints>
+                          <constraint firstItem="545-35-261" firstAttribute="top" secondItem="38e-e5-bb1" secondAttribute="top" constant="16" id="b6b-c9-ce8"/>
+                          <constraint firstItem="545-35-261" firstAttribute="leading" secondItem="38e-e5-bb1" secondAttribute="leading" constant="16" id="64e-d2-be1"/>
+                          <constraint firstItem="38e-e5-bb1" firstAttribute="trailing" secondItem="545-35-261" secondAttribute="trailing" constant="16" id="6ba-9d-6bc"/>
+                          <constraint firstItem="38e-e5-bb1" firstAttribute="bottom" secondItem="545-35-261" secondAttribute="bottom" constant="16" id="3e8-fe-51a"/>
+                        </constraints>
+                      </view>
+                      <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="efd-17-ca7">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <subviews>
+                          <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="How was it?" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6e0-8a-f1c">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                            <color key="textColor" name="MBTextPrimary"/>
+                            <nil key="highlightedColor"/>
+                          </label>
+                          <stackView opaque="NO" contentMode="scaleToFill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="5dd-17-76a">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="38c-bc-105">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="088-9a-0dc"/>
+                                  <constraint firstAttribute="height" constant="48" id="674-3e-399"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="ratingStarTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="42b-23-020"/>
+                                </connections>
+                              </button>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="2" translatesAutoresizingMaskIntoConstraints="NO" id="927-78-8ac">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="891-d8-305"/>
+                                  <constraint firstAttribute="height" constant="48" id="c22-00-f38"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="ratingStarTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="f5c-c5-70c"/>
+                                </connections>
+                              </button>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="3" translatesAutoresizingMaskIntoConstraints="NO" id="1da-2c-cd5">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="203-94-ab0"/>
+                                  <constraint firstAttribute="height" constant="48" id="b28-41-e43"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="ratingStarTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="cdb-1d-d90"/>
+                                </connections>
+                              </button>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="4" translatesAutoresizingMaskIntoConstraints="NO" id="2b3-c4-604">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="f41-ee-afa"/>
+                                  <constraint firstAttribute="height" constant="48" id="e21-63-e38"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="ratingStarTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="2c6-42-aa6"/>
+                                </connections>
+                              </button>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="5" translatesAutoresizingMaskIntoConstraints="NO" id="5d4-d7-b52">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="c6e-7a-76b"/>
+                                  <constraint firstAttribute="height" constant="48" id="9d4-c9-2a0"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="ratingStarTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="3de-16-4ef"/>
+                                </connections>
+                              </button>
+                            </subviews>
+                          </stackView>
+                          <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tap Done to add this dish to Cooked dishes." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="169-c5-f7b">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                            <color key="textColor" name="MBTextSecondary"/>
+                            <nil key="highlightedColor"/>
+                          </label>
+                        </subviews>
+                      </stackView>
+                    </subviews>
+                  </stackView>
+                </subviews>
+                <constraints>
+                  <constraint firstItem="2b3-9f-201" firstAttribute="top" secondItem="ed2-0b-9d1" secondAttribute="top" constant="8" id="236-bf-f8e"/>
+                  <constraint firstItem="2b3-9f-201" firstAttribute="leading" secondItem="ed2-0b-9d1" secondAttribute="leading" constant="20" id="d99-80-ee0"/>
+                  <constraint firstItem="ed2-0b-9d1" firstAttribute="trailing" secondItem="2b3-9f-201" secondAttribute="trailing" constant="20" id="d7a-2a-659"/>
+                  <constraint firstItem="ed2-0b-9d1" firstAttribute="bottom" secondItem="2b3-9f-201" secondAttribute="bottom" constant="16" id="6e7-fa-311"/>
+                  <constraint firstItem="2b3-9f-201" firstAttribute="width" secondItem="65f-da-7ce" secondAttribute="width" constant="-40" id="c41-ce-6f0"/>
+                </constraints>
+                <viewLayoutGuide key="contentLayoutGuide" id="ed2-0b-9d1"/>
+                <viewLayoutGuide key="frameLayoutGuide" id="65f-da-7ce"/>
+              </scrollView>
+              <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="c96-bd-92e">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <subviews>
+                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="55d-fb-a41">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <state key="normal" title="Back"/>
+                    <connections>
+                      <action selector="backTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="5bd-0a-4d8"/>
+                    </connections>
+                  </button>
+                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="26c-43-e7a">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <state key="normal" title="Next"/>
+                    <connections>
+                      <action selector="nextTapped:" destination="739-b1-f3a" eventType="touchUpInside" id="a2b-65-697"/>
+                    </connections>
+                  </button>
+                </subviews>
+                <constraints>
+                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="820-15-f41"/>
+                </constraints>
+              </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="bcb-fe-ac2"/>
+            <color key="backgroundColor" name="MBBackground"/>
+            <constraints>
+              <constraint firstItem="7de-5b-3aa" firstAttribute="top" secondItem="bcb-fe-ac2" secondAttribute="top" constant="8" id="013-af-115"/>
+              <constraint firstItem="7de-5b-3aa" firstAttribute="leading" secondItem="bcb-fe-ac2" secondAttribute="leading" constant="20" id="818-d9-63d"/>
+              <constraint firstItem="a2f-8f-1f8" firstAttribute="centerX" secondItem="31f-f0-10d" secondAttribute="centerX" id="63d-a5-505"/>
+              <constraint firstItem="a2f-8f-1f8" firstAttribute="centerY" secondItem="7de-5b-3aa" secondAttribute="centerY" id="01e-93-99c"/>
+              <constraint firstItem="a2f-8f-1f8" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="7de-5b-3aa" secondAttribute="trailing" constant="8" id="8cd-44-cf9"/>
+              <constraint firstItem="bfc-b1-28a" firstAttribute="top" secondItem="7de-5b-3aa" secondAttribute="bottom" constant="8" id="f8c-ff-c2d"/>
+              <constraint firstItem="bfc-b1-28a" firstAttribute="leading" secondItem="31f-f0-10d" secondAttribute="leading" id="e49-f2-b47"/>
+              <constraint firstItem="31f-f0-10d" firstAttribute="trailing" secondItem="bfc-b1-28a" secondAttribute="trailing" id="3b8-f2-d85"/>
+              <constraint firstItem="c96-bd-92e" firstAttribute="top" secondItem="bfc-b1-28a" secondAttribute="bottom" constant="12" id="ea8-c5-12d"/>
+              <constraint firstItem="c96-bd-92e" firstAttribute="leading" secondItem="bcb-fe-ac2" secondAttribute="leading" constant="20" id="506-db-9e6"/>
+              <constraint firstItem="bcb-fe-ac2" firstAttribute="trailing" secondItem="c96-bd-92e" secondAttribute="trailing" constant="20" id="b76-b7-3e0"/>
+              <constraint firstItem="bcb-fe-ac2" firstAttribute="bottom" secondItem="c96-bd-92e" secondAttribute="bottom" constant="8" id="2c9-a5-3c4"/>
+            </constraints>
+          </view>
+          <connections>
+            <outlet property="closeButton" destination="7de-5b-3aa" id="895-52-63d"/>
+            <outlet property="headerLabel" destination="a2f-8f-1f8" id="d81-48-b45"/>
+            <outlet property="recipeNameLabel" destination="8ef-96-bcf" id="f6c-c4-be3"/>
+            <outlet property="stepCountLabel" destination="529-0b-239" id="331-9e-b16"/>
+            <outlet property="progressView" destination="a4c-c5-880" id="7d6-66-564"/>
+            <outlet property="stepCardView" destination="f51-15-0a7" id="d79-be-9f9"/>
+            <outlet property="stepNumberLabel" destination="b17-72-2d4" id="863-7e-6bd"/>
+            <outlet property="stepTextLabel" destination="a3b-f2-461" id="d3f-6a-934"/>
+            <outlet property="backButton" destination="55d-fb-a41" id="faf-76-cd3"/>
+            <outlet property="nextButton" destination="26c-43-e7a" id="fd9-8e-98d"/>
+            <outlet property="ratingSection" destination="efd-17-ca7" id="13b-9a-ed5"/>
+            <outlet property="ratingTitleLabel" destination="6e0-8a-f1c" id="32c-28-0ac"/>
+            <outlet property="ratingHintLabel" destination="169-c5-f7b" id="c45-bb-8e4"/>
+            <outlet property="timerView" destination="38e-e5-bb1" id="108-8b-d60"/>
+            <outlet property="timerTitleLabel" destination="378-4f-714" id="7d8-c5-d5d"/>
+            <outlet property="timerTimeLabel" destination="600-de-00f" id="90e-6c-fa4"/>
+            <outlet property="timerStartButton" destination="2db-a6-a4d" id="5f9-ed-5b9"/>
+            <outlet property="timerResetButton" destination="94e-3b-6ad" id="7ac-55-b5b"/>
+            <outletCollection property="ratingStarButtons" destination="38c-bc-105" collectionClass="NSMutableArray" id="b81-10-f97"/>
+            <outletCollection property="ratingStarButtons" destination="927-78-8ac" collectionClass="NSMutableArray" id="cd0-2d-01a"/>
+            <outletCollection property="ratingStarButtons" destination="1da-2c-cd5" collectionClass="NSMutableArray" id="9f3-c3-be8"/>
+            <outletCollection property="ratingStarButtons" destination="2b3-c4-604" collectionClass="NSMutableArray" id="6d4-eb-36e"/>
+            <outletCollection property="ratingStarButtons" destination="5d4-d7-b52" collectionClass="NSMutableArray" id="9f6-84-c22"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="6aa-38-869" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="1400" y="-500"/>
+    </scene>
+    <scene sceneID="3ab-6c-d8f">
+      <objects>
+        <viewController id="679-42-503" customClass="RateRecipeViewController" customModule="MealBook" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="831-50-298">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="433-65-a93">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <state key="normal" title="Cancel"/>
+                <constraints>
+                  <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="44" id="554-35-dd0"/>
+                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="005-94-226"/>
+                </constraints>
+                <connections>
+                  <action selector="cancelTapped:" destination="679-42-503" eventType="touchUpInside" id="605-6c-755"/>
+                </connections>
+              </button>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Rate recipe" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="01f-e5-0c3">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                <color key="textColor" name="MBTextPrimary"/>
+                <nil key="highlightedColor"/>
+              </label>
+              <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="3a9-63-a5e">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <subviews>
+                  <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="47b-ba-447">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <subviews>
+                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="How was it?" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2e5-da-065">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                        <color key="textColor" name="MBTextPrimary"/>
+                        <nil key="highlightedColor"/>
+                      </label>
+                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Teriyaki Chicken Casserole" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7eb-f1-a24">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                        <color key="textColor" name="MBTextSecondary"/>
+                        <nil key="highlightedColor"/>
+                      </label>
+                      <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="364-45-caf">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <subviews>
+                          <stackView opaque="NO" contentMode="scaleToFill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="4f0-94-187">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="159-39-bf9">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="a61-8f-330"/>
+                                  <constraint firstAttribute="height" constant="48" id="510-d4-2bd"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="starTapped:" destination="679-42-503" eventType="touchUpInside" id="2a0-23-435"/>
+                                </connections>
+                              </button>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="2" translatesAutoresizingMaskIntoConstraints="NO" id="f28-3c-d04">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="6ea-d4-ea8"/>
+                                  <constraint firstAttribute="height" constant="48" id="46a-67-d48"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="starTapped:" destination="679-42-503" eventType="touchUpInside" id="811-64-28a"/>
+                                </connections>
+                              </button>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="3" translatesAutoresizingMaskIntoConstraints="NO" id="4d5-af-584">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="ed8-69-395"/>
+                                  <constraint firstAttribute="height" constant="48" id="08b-34-903"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="starTapped:" destination="679-42-503" eventType="touchUpInside" id="47d-6d-c0c"/>
+                                </connections>
+                              </button>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="4" translatesAutoresizingMaskIntoConstraints="NO" id="4d2-43-c4f">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="360-9a-47f"/>
+                                  <constraint firstAttribute="height" constant="48" id="32a-82-826"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="starTapped:" destination="679-42-503" eventType="touchUpInside" id="dbb-c7-838"/>
+                                </connections>
+                              </button>
+                              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" tag="5" translatesAutoresizingMaskIntoConstraints="NO" id="62b-87-76b">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <color key="tintColor" name="MBAccent"/>
+                                <state key="normal" image="star" catalog="system"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="48" id="5f0-18-21c"/>
+                                  <constraint firstAttribute="height" constant="48" id="195-b4-baa"/>
+                                </constraints>
+                                <connections>
+                                  <action selector="starTapped:" destination="679-42-503" eventType="touchUpInside" id="558-52-a53"/>
+                                </connections>
+                              </button>
+                            </subviews>
+                          </stackView>
+                        </subviews>
+                      </stackView>
+                      <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="c03-5f-78b">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <subviews>
+                          <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="263-99-9d8">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="f62-85-49f">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <subviews>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="I cooked it" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="df8-b4-483">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                    <color key="textColor" name="MBTextPrimary"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                  <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="b38-4d-d65">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <color key="onTintColor" name="MBGreen"/>
+                                  </switch>
+                                </subviews>
+                              </stackView>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Note" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fd7-b9-af3">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" name="MBTextPrimary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Less sugar next time…" textAlignment="natural" adjustsFontForContentSizeCategory="YES" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="b52-a9-01d">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
+                                <constraints>
+                                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="5ac-21-dad"/>
+                                </constraints>
+                              </textField>
+                            </subviews>
+                          </stackView>
+                        </subviews>
+                        <color key="backgroundColor" name="MBCard"/>
+                        <constraints>
+                          <constraint firstItem="263-99-9d8" firstAttribute="top" secondItem="c03-5f-78b" secondAttribute="top" constant="16" id="699-2f-725"/>
+                          <constraint firstItem="263-99-9d8" firstAttribute="leading" secondItem="c03-5f-78b" secondAttribute="leading" constant="16" id="ded-e2-3cd"/>
+                          <constraint firstItem="c03-5f-78b" firstAttribute="trailing" secondItem="263-99-9d8" secondAttribute="trailing" constant="16" id="6ca-03-fec"/>
+                          <constraint firstItem="c03-5f-78b" firstAttribute="bottom" secondItem="263-99-9d8" secondAttribute="bottom" constant="16" id="da4-8f-f08"/>
+                        </constraints>
+                      </view>
+                    </subviews>
+                  </stackView>
+                </subviews>
+                <constraints>
+                  <constraint firstItem="47b-ba-447" firstAttribute="top" secondItem="e6e-19-466" secondAttribute="top" constant="8" id="cd1-f8-f0d"/>
+                  <constraint firstItem="47b-ba-447" firstAttribute="leading" secondItem="e6e-19-466" secondAttribute="leading" constant="20" id="dfb-fc-305"/>
+                  <constraint firstItem="e6e-19-466" firstAttribute="trailing" secondItem="47b-ba-447" secondAttribute="trailing" constant="20" id="29f-26-f69"/>
+                  <constraint firstItem="e6e-19-466" firstAttribute="bottom" secondItem="47b-ba-447" secondAttribute="bottom" constant="8" id="ead-00-bd2"/>
+                  <constraint firstItem="47b-ba-447" firstAttribute="width" secondItem="db4-95-c42" secondAttribute="width" constant="-40" id="2ce-94-428"/>
+                </constraints>
+                <viewLayoutGuide key="contentLayoutGuide" id="e6e-19-466"/>
+                <viewLayoutGuide key="frameLayoutGuide" id="db4-95-c42"/>
+              </scrollView>
+              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="efe-e1-a06">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <state key="normal" title="Save"/>
+                <constraints>
+                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="5dc-ab-a97"/>
+                </constraints>
+                <connections>
+                  <action selector="saveTapped:" destination="679-42-503" eventType="touchUpInside" id="ebc-2e-ae0"/>
+                </connections>
+              </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="352-51-d43"/>
+            <color key="backgroundColor" name="MBBackground"/>
+            <constraints>
+              <constraint firstItem="433-65-a93" firstAttribute="top" secondItem="352-51-d43" secondAttribute="top" constant="12" id="4ba-60-319"/>
+              <constraint firstItem="433-65-a93" firstAttribute="leading" secondItem="352-51-d43" secondAttribute="leading" constant="20" id="6d3-03-b5f"/>
+              <constraint firstItem="01f-e5-0c3" firstAttribute="centerX" secondItem="831-50-298" secondAttribute="centerX" id="bef-7b-f6c"/>
+              <constraint firstItem="01f-e5-0c3" firstAttribute="centerY" secondItem="433-65-a93" secondAttribute="centerY" id="5c6-73-e18"/>
+              <constraint firstItem="01f-e5-0c3" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="433-65-a93" secondAttribute="trailing" constant="8" id="d27-76-426"/>
+              <constraint firstItem="3a9-63-a5e" firstAttribute="top" secondItem="433-65-a93" secondAttribute="bottom" constant="8" id="99a-ef-93b"/>
+              <constraint firstItem="3a9-63-a5e" firstAttribute="leading" secondItem="831-50-298" secondAttribute="leading" id="c35-99-553"/>
+              <constraint firstItem="831-50-298" firstAttribute="trailing" secondItem="3a9-63-a5e" secondAttribute="trailing" id="3dd-56-c05"/>
+              <constraint firstItem="efe-e1-a06" firstAttribute="top" secondItem="3a9-63-a5e" secondAttribute="bottom" constant="12" id="284-ce-6a6"/>
+              <constraint firstItem="efe-e1-a06" firstAttribute="leading" secondItem="352-51-d43" secondAttribute="leading" constant="20" id="fd8-36-a57"/>
+              <constraint firstItem="352-51-d43" firstAttribute="trailing" secondItem="efe-e1-a06" secondAttribute="trailing" constant="20" id="110-f9-103"/>
+              <constraint firstItem="352-51-d43" firstAttribute="bottom" secondItem="efe-e1-a06" secondAttribute="bottom" constant="8" id="fad-4b-e09"/>
+            </constraints>
+          </view>
+          <connections>
+            <outlet property="cancelButton" destination="433-65-a93" id="9fc-82-534"/>
+            <outlet property="titleLabel" destination="01f-e5-0c3" id="8a4-e2-774"/>
+            <outlet property="headingLabel" destination="2e5-da-065" id="aaf-12-3b9"/>
+            <outlet property="recipeNameLabel" destination="7eb-f1-a24" id="c03-83-5e9"/>
+            <outlet property="detailsCardView" destination="c03-5f-78b" id="da3-66-0f8"/>
+            <outlet property="cookedLabel" destination="df8-b4-483" id="f4c-fd-45d"/>
+            <outlet property="cookedSwitch" destination="b38-4d-d65" id="c02-b4-f06"/>
+            <outlet property="noteTitleLabel" destination="fd7-b9-af3" id="3b7-49-a85"/>
+            <outlet property="noteTextField" destination="b52-a9-01d" id="1a7-9e-e6d"/>
+            <outlet property="saveButton" destination="efe-e1-a06" id="f23-0b-da4"/>
+            <outletCollection property="starButtons" destination="159-39-bf9" collectionClass="NSMutableArray" id="9d0-9f-be7"/>
+            <outletCollection property="starButtons" destination="f28-3c-d04" collectionClass="NSMutableArray" id="aa8-86-76a"/>
+            <outletCollection property="starButtons" destination="4d5-af-584" collectionClass="NSMutableArray" id="071-c3-941"/>
+            <outletCollection property="starButtons" destination="4d2-43-c4f" collectionClass="NSMutableArray" id="400-01-978"/>
+            <outletCollection property="starButtons" destination="62b-87-76b" collectionClass="NSMutableArray" id="236-cc-0fd"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="a7e-cc-150" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="1400" y="500"/>
+    </scene>
+    <scene sceneID="553-56-ad5">
+      <objects>
+        <viewController id="7d9-74-81b" customClass="ProfileViewController" customModule="MealBook" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="fd4-a5-610">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0ce-aa-7a5">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <subviews>
+                  <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="e82-e6-372">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <subviews>
+                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your personal cookbook" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a97-2d-c20">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                        <color key="textColor" name="MBTextSecondary"/>
+                        <nil key="highlightedColor"/>
+                      </label>
+                      <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="a94-da-ad0">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <subviews>
+                          <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="e41-ef-59d">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <view contentMode="scaleToFill" customClass="CircleView" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="405-a8-a97">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <subviews>
+                                  <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="68d-5b-953">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <imageReference key="image" image="person" catalog="system"/>
+                                    <color key="tintColor" name="MBAccent"/>
+                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large"/>
+                                    <constraints>
+                                      <constraint firstAttribute="width" constant="30" id="fc8-41-9ea"/>
+                                      <constraint firstAttribute="height" constant="30" id="69c-fb-abf"/>
+                                    </constraints>
+                                  </imageView>
+                                </subviews>
+                                <color key="backgroundColor" name="MBAccentSoft"/>
+                                <constraints>
+                                  <constraint firstAttribute="width" constant="64" id="a31-5e-15b"/>
+                                  <constraint firstAttribute="height" constant="64" id="1ce-2a-59e"/>
+                                  <constraint firstItem="68d-5b-953" firstAttribute="centerX" secondItem="405-a8-a97" secondAttribute="centerX" id="d5a-82-148"/>
+                                  <constraint firstItem="68d-5b-953" firstAttribute="centerY" secondItem="405-a8-a97" secondAttribute="centerY" id="94e-c7-634"/>
+                                </constraints>
+                              </view>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Alex Morgan" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5bd-a8-7ad">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                <color key="textColor" name="MBTextPrimary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your personal cookbook" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2b0-46-378">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <color key="textColor" name="MBTextSecondary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Favorite category: Chicken" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" customClass="ChipLabel" customModule="MealBook" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="f9f-fd-b5d">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" name="MBGreen"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                            </subviews>
+                          </stackView>
+                        </subviews>
+                        <color key="backgroundColor" name="MBCard"/>
+                        <constraints>
+                          <constraint firstItem="e41-ef-59d" firstAttribute="top" secondItem="a94-da-ad0" secondAttribute="top" constant="24" id="160-a2-1df"/>
+                          <constraint firstItem="e41-ef-59d" firstAttribute="leading" secondItem="a94-da-ad0" secondAttribute="leading" constant="16" id="82f-02-12d"/>
+                          <constraint firstItem="a94-da-ad0" firstAttribute="trailing" secondItem="e41-ef-59d" secondAttribute="trailing" constant="16" id="8af-a3-6a1"/>
+                          <constraint firstItem="a94-da-ad0" firstAttribute="bottom" secondItem="e41-ef-59d" secondAttribute="bottom" constant="24" id="a8a-d2-33c"/>
+                        </constraints>
+                      </view>
+                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your collections" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="939-0a-d43">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                        <color key="textColor" name="MBTextPrimary"/>
+                        <nil key="highlightedColor"/>
+                      </label>
+                      <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="top" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="194-3f-9fa">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <subviews>
+                          <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="b24-c5-88e">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="085-4e-51b">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <subviews>
+                                  <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="870-20-51c">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <subviews>
+                                      <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="4a5-26-433">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                        <subviews>
+                                          <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="42f-cb-24d">
+                                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                            <subviews>
+                                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dce-66-96d">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                                <color key="textColor" name="MBGreen"/>
+                                                <nil key="highlightedColor"/>
+                                              </label>
+                                              <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="879-d1-22e">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                <imageReference key="image" image="checkmark" catalog="system"/>
+                                                <color key="tintColor" name="MBGreen"/>
+                                                <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large"/>
+                                              </imageView>
+                                            </subviews>
+                                          </stackView>
+                                          <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dishes cooked" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="723-29-c86">
+                                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                            <color key="textColor" name="MBGreen"/>
+                                            <nil key="highlightedColor"/>
+                                          </label>
+                                        </subviews>
+                                      </stackView>
+                                    </subviews>
+                                    <color key="backgroundColor" name="MBChip"/>
+                                    <constraints>
+                                      <constraint firstItem="4a5-26-433" firstAttribute="top" secondItem="870-20-51c" secondAttribute="top" constant="12" id="556-96-3bf"/>
+                                      <constraint firstItem="4a5-26-433" firstAttribute="leading" secondItem="870-20-51c" secondAttribute="leading" constant="12" id="00e-c1-e7b"/>
+                                      <constraint firstItem="870-20-51c" firstAttribute="trailing" secondItem="4a5-26-433" secondAttribute="trailing" constant="12" id="8a0-fa-67c"/>
+                                      <constraint firstItem="870-20-51c" firstAttribute="bottom" secondItem="4a5-26-433" secondAttribute="bottom" constant="12" id="6ef-18-679"/>
+                                    </constraints>
+                                  </view>
+                                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9b3-d1-685">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <state key="normal" title="View cooked"/>
+                                    <constraints>
+                                      <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="a20-4b-2e5"/>
+                                    </constraints>
+                                    <connections>
+                                      <segue destination="0b9-ab-fe6" kind="show" identifier="showCooked" id="154-9c-f99"/>
+                                    </connections>
+                                  </button>
+                                </subviews>
+                              </stackView>
+                            </subviews>
+                            <color key="backgroundColor" name="MBCard"/>
+                            <constraints>
+                              <constraint firstItem="085-4e-51b" firstAttribute="top" secondItem="b24-c5-88e" secondAttribute="top" constant="8" id="cac-1b-ded"/>
+                              <constraint firstItem="085-4e-51b" firstAttribute="leading" secondItem="b24-c5-88e" secondAttribute="leading" constant="8" id="d84-94-3e6"/>
+                              <constraint firstItem="b24-c5-88e" firstAttribute="trailing" secondItem="085-4e-51b" secondAttribute="trailing" constant="8" id="92e-e2-53e"/>
+                              <constraint firstItem="b24-c5-88e" firstAttribute="bottom" secondItem="085-4e-51b" secondAttribute="bottom" constant="8" id="ac0-25-ec0"/>
+                            </constraints>
+                          </view>
+                          <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7f7-96-9d1">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="0df-1b-bbd">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <subviews>
+                                  <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ad0-04-6aa">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <subviews>
+                                      <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="800-57-acc">
+                                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                        <subviews>
+                                          <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="d77-42-290">
+                                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                            <subviews>
+                                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="574-ff-5c4">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                                <color key="textColor" name="MBAccent"/>
+                                                <nil key="highlightedColor"/>
+                                              </label>
+                                              <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="eec-b3-728">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                <imageReference key="image" image="heart.fill" catalog="system"/>
+                                                <color key="tintColor" name="MBAccent"/>
+                                                <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large"/>
+                                              </imageView>
+                                            </subviews>
+                                          </stackView>
+                                          <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Favorites" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="107-f7-3c8">
+                                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                            <color key="textColor" name="MBAccent"/>
+                                            <nil key="highlightedColor"/>
+                                          </label>
+                                        </subviews>
+                                      </stackView>
+                                    </subviews>
+                                    <color key="backgroundColor" name="MBAccentSoft"/>
+                                    <constraints>
+                                      <constraint firstItem="800-57-acc" firstAttribute="top" secondItem="ad0-04-6aa" secondAttribute="top" constant="12" id="cac-16-e8d"/>
+                                      <constraint firstItem="800-57-acc" firstAttribute="leading" secondItem="ad0-04-6aa" secondAttribute="leading" constant="12" id="924-6a-bfa"/>
+                                      <constraint firstItem="ad0-04-6aa" firstAttribute="trailing" secondItem="800-57-acc" secondAttribute="trailing" constant="12" id="166-6a-9a5"/>
+                                      <constraint firstItem="ad0-04-6aa" firstAttribute="bottom" secondItem="800-57-acc" secondAttribute="bottom" constant="12" id="d86-e9-32a"/>
+                                    </constraints>
+                                  </view>
+                                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ee9-88-cf6">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                    <state key="normal" title="View favorites"/>
+                                    <constraints>
+                                      <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="f4d-7d-cc1"/>
+                                    </constraints>
+                                    <connections>
+                                      <segue destination="0b9-ab-fe6" kind="show" identifier="showFavorites" id="14c-cb-d24"/>
+                                    </connections>
+                                  </button>
+                                </subviews>
+                              </stackView>
+                            </subviews>
+                            <color key="backgroundColor" name="MBCard"/>
+                            <constraints>
+                              <constraint firstItem="0df-1b-bbd" firstAttribute="top" secondItem="7f7-96-9d1" secondAttribute="top" constant="8" id="068-51-001"/>
+                              <constraint firstItem="0df-1b-bbd" firstAttribute="leading" secondItem="7f7-96-9d1" secondAttribute="leading" constant="8" id="735-d6-937"/>
+                              <constraint firstItem="7f7-96-9d1" firstAttribute="trailing" secondItem="0df-1b-bbd" secondAttribute="trailing" constant="8" id="49d-79-9b4"/>
+                              <constraint firstItem="7f7-96-9d1" firstAttribute="bottom" secondItem="0df-1b-bbd" secondAttribute="bottom" constant="8" id="03e-8e-114"/>
+                            </constraints>
+                          </view>
+                        </subviews>
+                      </stackView>
+                    </subviews>
+                  </stackView>
+                </subviews>
+                <constraints>
+                  <constraint firstItem="e82-e6-372" firstAttribute="top" secondItem="a1a-19-35a" secondAttribute="top" constant="8" id="daf-04-8bc"/>
+                  <constraint firstItem="e82-e6-372" firstAttribute="leading" secondItem="a1a-19-35a" secondAttribute="leading" constant="20" id="144-aa-d8b"/>
+                  <constraint firstItem="a1a-19-35a" firstAttribute="trailing" secondItem="e82-e6-372" secondAttribute="trailing" constant="20" id="582-cc-a98"/>
+                  <constraint firstItem="a1a-19-35a" firstAttribute="bottom" secondItem="e82-e6-372" secondAttribute="bottom" constant="24" id="2a2-46-4e9"/>
+                  <constraint firstItem="e82-e6-372" firstAttribute="width" secondItem="f2b-80-869" secondAttribute="width" constant="-40" id="ce7-74-b79"/>
+                </constraints>
+                <viewLayoutGuide key="contentLayoutGuide" id="a1a-19-35a"/>
+                <viewLayoutGuide key="frameLayoutGuide" id="f2b-80-869"/>
+              </scrollView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="8f2-5a-2fd"/>
+            <color key="backgroundColor" name="MBBackground"/>
+            <constraints>
+              <constraint firstItem="0ce-aa-7a5" firstAttribute="top" secondItem="fd4-a5-610" secondAttribute="top" id="39c-ee-faf"/>
+              <constraint firstItem="0ce-aa-7a5" firstAttribute="leading" secondItem="fd4-a5-610" secondAttribute="leading" id="533-ab-fed"/>
+              <constraint firstItem="fd4-a5-610" firstAttribute="trailing" secondItem="0ce-aa-7a5" secondAttribute="trailing" id="db6-b2-ee1"/>
+              <constraint firstItem="fd4-a5-610" firstAttribute="bottom" secondItem="0ce-aa-7a5" secondAttribute="bottom" id="60b-a1-10a"/>
+            </constraints>
+          </view>
+          <navigationItem key="navigationItem" title="Profile" largeTitleDisplayMode="always" id="02b-d8-14d">
+            <barButtonItem key="rightBarButtonItem" title="Edit" id="a2e-bd-42a">
+              <connections>
+                <segue destination="cc3-68-257" kind="presentation" identifier="editProfile" modalPresentationStyle="pageSheet" id="fb4-e6-d1b"/>
+              </connections>
+            </barButtonItem>
+          </navigationItem>
+          <connections>
+            <outlet property="subtitleLabel" destination="a97-2d-c20" id="b3a-07-af8"/>
+            <outlet property="profileCardView" destination="a94-da-ad0" id="cac-58-e4b"/>
+            <outlet property="nameLabel" destination="5bd-a8-7ad" id="906-a6-ead"/>
+            <outlet property="aboutLabel" destination="2b0-46-378" id="838-14-7a6"/>
+            <outlet property="favoriteLabel" destination="f9f-fd-b5d" id="b5a-10-cef"/>
+            <outlet property="editBarButton" destination="a2e-bd-42a" id="efd-44-4ea"/>
+            <outlet property="collectionsTitleLabel" destination="939-0a-d43" id="671-5c-bf0"/>
+            <outlet property="cookedTileView" destination="b24-c5-88e" id="9a1-bd-5dd"/>
+            <outlet property="cookedBadgeView" destination="870-20-51c" id="900-32-49c"/>
+            <outlet property="cookedCountLabel" destination="dce-66-96d" id="a17-43-27f"/>
+            <outlet property="cookedCaptionLabel" destination="723-29-c86" id="59e-4b-ba1"/>
+            <outlet property="viewCookedButton" destination="9b3-d1-685" id="808-70-9c8"/>
+            <outlet property="favoritesTileView" destination="7f7-96-9d1" id="65a-34-3b4"/>
+            <outlet property="favoritesBadgeView" destination="ad0-04-6aa" id="f51-22-8a8"/>
+            <outlet property="favoritesCountLabel" destination="574-ff-5c4" id="1a2-b1-6ce"/>
+            <outlet property="favoritesCaptionLabel" destination="107-f7-3c8" id="af0-0d-22f"/>
+            <outlet property="viewFavoritesButton" destination="ee9-88-cf6" id="b51-88-329"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="186-b2-00e" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="0" y="1100"/>
+    </scene>
+    <scene sceneID="7c5-38-738">
+      <objects>
+        <viewController id="0b9-ab-fe6" customClass="CollectionsViewController" customModule="MealBook" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="f6c-d9-498">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your ratings and notes in one place." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0da-fe-308">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                <color key="textColor" name="MBTextSecondary"/>
+                <nil key="highlightedColor"/>
+              </label>
+              <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="22d-3a-346">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <segments>
+                  <segment title="Cooked"/>
+                  <segment title="Favorites"/>
+                </segments>
+                <color key="backgroundColor" name="MBChip"/>
+                <constraints>
+                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="44a-67-e0c"/>
+                </constraints>
+                <connections>
+                  <action selector="kindChanged:" destination="0b9-ab-fe6" eventType="valueChanged" id="1f7-f3-95a"/>
+                </connections>
+              </segmentedControl>
+              <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="76b-95-838">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <connections>
+                  <outlet property="dataSource" destination="0b9-ab-fe6" id="688-e8-93d"/>
+                  <outlet property="delegate" destination="0b9-ab-fe6" id="47d-f8-a6a"/>
+                </connections>
+              </tableView>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nothing here yet." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="352-38-c41">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                <color key="textColor" name="MBTextSecondary"/>
+                <nil key="highlightedColor"/>
+              </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="422-64-75a"/>
+            <color key="backgroundColor" name="MBBackground"/>
+            <constraints>
+              <constraint firstItem="0da-fe-308" firstAttribute="top" secondItem="422-64-75a" secondAttribute="top" constant="4" id="43c-2b-626"/>
+              <constraint firstItem="0da-fe-308" firstAttribute="leading" secondItem="422-64-75a" secondAttribute="leading" constant="20" id="950-33-586"/>
+              <constraint firstItem="422-64-75a" firstAttribute="trailing" secondItem="0da-fe-308" secondAttribute="trailing" constant="20" id="544-0a-430"/>
+              <constraint firstItem="22d-3a-346" firstAttribute="top" secondItem="0da-fe-308" secondAttribute="bottom" constant="12" id="215-80-2cc"/>
+              <constraint firstItem="22d-3a-346" firstAttribute="leading" secondItem="422-64-75a" secondAttribute="leading" constant="20" id="a6a-ed-183"/>
+              <constraint firstItem="422-64-75a" firstAttribute="trailing" secondItem="22d-3a-346" secondAttribute="trailing" constant="20" id="3bc-72-bbb"/>
+              <constraint firstItem="76b-95-838" firstAttribute="top" secondItem="22d-3a-346" secondAttribute="bottom" constant="8" id="c0a-8d-ab2"/>
+              <constraint firstItem="76b-95-838" firstAttribute="leading" secondItem="f6c-d9-498" secondAttribute="leading" id="e12-d5-00e"/>
+              <constraint firstItem="f6c-d9-498" firstAttribute="trailing" secondItem="76b-95-838" secondAttribute="trailing" id="d4c-29-08c"/>
+              <constraint firstItem="f6c-d9-498" firstAttribute="bottom" secondItem="76b-95-838" secondAttribute="bottom" id="741-7c-f99"/>
+              <constraint firstItem="352-38-c41" firstAttribute="top" secondItem="76b-95-838" secondAttribute="top" constant="40" id="aaf-95-b64"/>
+              <constraint firstItem="352-38-c41" firstAttribute="leading" secondItem="422-64-75a" secondAttribute="leading" constant="32" id="941-b0-f39"/>
+              <constraint firstItem="422-64-75a" firstAttribute="trailing" secondItem="352-38-c41" secondAttribute="trailing" constant="32" id="987-2f-96e"/>
+            </constraints>
+          </view>
+          <navigationItem key="navigationItem" title="Cooked dishes" largeTitleDisplayMode="always" id="947-e6-dd9"/>
+          <connections>
+            <outlet property="subtitleLabel" destination="0da-fe-308" id="26e-e1-374"/>
+            <outlet property="kindControl" destination="22d-3a-346" id="1f7-7f-a92"/>
+            <outlet property="tableView" destination="76b-95-838" id="18e-41-9b1"/>
+            <outlet property="emptyLabel" destination="352-38-c41" id="5ce-85-21b"/>
+            <segue destination="951-da-6b7" kind="show" identifier="showMealDetail" id="b6d-d3-ef0"/>
+            <segue destination="679-42-503" kind="presentation" identifier="editNote" modalPresentationStyle="pageSheet" id="378-9f-fb2"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="388-b1-5aa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="700" y="1100"/>
+    </scene>
+    <scene sceneID="d88-c0-618">
+      <objects>
+        <viewController id="cc3-68-257" customClass="EditProfileViewController" customModule="MealBook" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="def-e8-02d">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="e5e-bf-615">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <state key="normal" title="Cancel"/>
+                <constraints>
+                  <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="44" id="917-47-21c"/>
+                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="067-f0-dfe"/>
+                </constraints>
+                <connections>
+                  <action selector="cancelTapped:" destination="cc3-68-257" eventType="touchUpInside" id="f67-28-449"/>
+                </connections>
+              </button>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Edit profile" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4a9-40-6ae">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                <color key="textColor" name="MBTextPrimary"/>
+                <nil key="highlightedColor"/>
+              </label>
+              <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="613-da-efe">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <subviews>
+                  <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="97e-a8-8b8">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                    <subviews>
+                      <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="89a-9c-1a5">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                        <subviews>
+                          <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="802-a1-e5a">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <subviews>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="554-e8-6dd">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" name="MBTextPrimary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Your name" textAlignment="natural" adjustsFontForContentSizeCategory="YES" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="c94-72-8ba">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="words" returnKeyType="next" textContentType="name"/>
+                                <constraints>
+                                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="904-5a-18b"/>
+                                </constraints>
+                              </textField>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Enter a name (up to 40 characters)." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5cb-8c-a52">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" name="MBAccent"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="About" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="b06-ae-d12">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" name="MBTextPrimary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Home cook who loves spicy food" textAlignment="natural" adjustsFontForContentSizeCategory="YES" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="c86-b7-29f">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences" returnKeyType="done"/>
+                                <constraints>
+                                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="fdd-7f-616"/>
+                                </constraints>
+                              </textField>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Favorite category" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="261-f4-b9f">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" name="MBTextPrimary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="078-a7-d98">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <segments>
+                                  <segment title="Any"/>
+                                  <segment title="Chicken"/>
+                                  <segment title="Beef"/>
+                                  <segment title="Seafood"/>
+                                  <segment title="Dessert"/>
+                                </segments>
+                                <color key="backgroundColor" name="MBChip"/>
+                                <constraints>
+                                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="5e4-9b-5fc"/>
+                                </constraints>
+                              </segmentedControl>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Used to pick recipes you may like." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d8b-a1-a0d">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                <color key="textColor" name="MBTextSecondary"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                            </subviews>
+                          </stackView>
+                        </subviews>
+                        <color key="backgroundColor" name="MBCard"/>
+                        <constraints>
+                          <constraint firstItem="802-a1-e5a" firstAttribute="top" secondItem="89a-9c-1a5" secondAttribute="top" constant="16" id="f17-7a-48c"/>
+                          <constraint firstItem="802-a1-e5a" firstAttribute="leading" secondItem="89a-9c-1a5" secondAttribute="leading" constant="16" id="c86-98-1ee"/>
+                          <constraint firstItem="89a-9c-1a5" firstAttribute="trailing" secondItem="802-a1-e5a" secondAttribute="trailing" constant="16" id="a12-c6-8f8"/>
+                          <constraint firstItem="89a-9c-1a5" firstAttribute="bottom" secondItem="802-a1-e5a" secondAttribute="bottom" constant="16" id="969-24-ccb"/>
+                        </constraints>
+                      </view>
+                    </subviews>
+                  </stackView>
+                </subviews>
+                <constraints>
+                  <constraint firstItem="97e-a8-8b8" firstAttribute="top" secondItem="767-24-647" secondAttribute="top" constant="8" id="4d4-6a-4c8"/>
+                  <constraint firstItem="97e-a8-8b8" firstAttribute="leading" secondItem="767-24-647" secondAttribute="leading" constant="20" id="8b6-a4-a00"/>
+                  <constraint firstItem="767-24-647" firstAttribute="trailing" secondItem="97e-a8-8b8" secondAttribute="trailing" constant="20" id="58b-dc-2a0"/>
+                  <constraint firstItem="767-24-647" firstAttribute="bottom" secondItem="97e-a8-8b8" secondAttribute="bottom" constant="8" id="a94-3e-4e9"/>
+                  <constraint firstItem="97e-a8-8b8" firstAttribute="width" secondItem="db5-51-59b" secondAttribute="width" constant="-40" id="630-65-8d2"/>
+                </constraints>
+                <viewLayoutGuide key="contentLayoutGuide" id="767-24-647"/>
+                <viewLayoutGuide key="frameLayoutGuide" id="db5-51-59b"/>
+              </scrollView>
+              <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3a7-7c-4fb">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <state key="normal" title="Save"/>
+                <constraints>
+                  <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="44" id="57a-20-af3"/>
+                  <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="de2-d5-bfc"/>
+                </constraints>
+                <connections>
+                  <action selector="saveTapped:" destination="cc3-68-257" eventType="touchUpInside" id="a57-69-048"/>
+                </connections>
+              </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="85d-07-e67"/>
+            <color key="backgroundColor" name="MBBackground"/>
+            <constraints>
+              <constraint firstItem="e5e-bf-615" firstAttribute="top" secondItem="85d-07-e67" secondAttribute="top" constant="12" id="388-09-c5e"/>
+              <constraint firstItem="e5e-bf-615" firstAttribute="leading" secondItem="85d-07-e67" secondAttribute="leading" constant="20" id="bdd-d5-d70"/>
+              <constraint firstItem="4a9-40-6ae" firstAttribute="centerX" secondItem="def-e8-02d" secondAttribute="centerX" id="2f1-9f-a64"/>
+              <constraint firstItem="4a9-40-6ae" firstAttribute="centerY" secondItem="e5e-bf-615" secondAttribute="centerY" id="081-ca-105"/>
+              <constraint firstItem="4a9-40-6ae" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="e5e-bf-615" secondAttribute="trailing" constant="8" id="ae7-59-a67"/>
+              <constraint firstItem="85d-07-e67" firstAttribute="trailing" secondItem="3a7-7c-4fb" secondAttribute="trailing" constant="20" id="8fc-b6-409"/>
+              <constraint firstItem="3a7-7c-4fb" firstAttribute="centerY" secondItem="e5e-bf-615" secondAttribute="centerY" id="d8a-5b-14f"/>
+              <constraint firstItem="3a7-7c-4fb" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="4a9-40-6ae" secondAttribute="trailing" constant="8" id="624-5a-a2d"/>
+              <constraint firstItem="613-da-efe" firstAttribute="top" secondItem="e5e-bf-615" secondAttribute="bottom" constant="8" id="9f6-5e-d7d"/>
+              <constraint firstItem="613-da-efe" firstAttribute="leading" secondItem="def-e8-02d" secondAttribute="leading" id="f54-40-3b8"/>
+              <constraint firstItem="def-e8-02d" firstAttribute="trailing" secondItem="613-da-efe" secondAttribute="trailing" id="686-f9-b97"/>
+              <constraint firstItem="85d-07-e67" firstAttribute="bottom" secondItem="613-da-efe" secondAttribute="bottom" id="9c4-9a-092"/>
+            </constraints>
+          </view>
+          <connections>
+            <outlet property="cancelButton" destination="e5e-bf-615" id="c60-0b-af4"/>
+            <outlet property="titleLabel" destination="4a9-40-6ae" id="7be-96-d0e"/>
+            <outlet property="cardView" destination="89a-9c-1a5" id="78e-bd-10c"/>
+            <outlet property="nameTitleLabel" destination="554-e8-6dd" id="9fc-69-b8a"/>
+            <outlet property="nameTextField" destination="c94-72-8ba" id="86c-85-5a8"/>
+            <outlet property="nameErrorLabel" destination="5cb-8c-a52" id="675-1d-9ec"/>
+            <outlet property="aboutTitleLabel" destination="b06-ae-d12" id="5db-72-f1a"/>
+            <outlet property="aboutTextField" destination="c86-b7-29f" id="2f4-60-ade"/>
+            <outlet property="favoriteTitleLabel" destination="261-f4-b9f" id="135-6f-000"/>
+            <outlet property="favoriteControl" destination="078-a7-d98" id="136-23-a60"/>
+            <outlet property="favoriteHintLabel" destination="d8b-a1-a0d" id="aa9-9d-ff9"/>
+            <outlet property="saveButton" destination="3a7-7c-4fb" id="c5f-57-fa0"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="7a2-bc-69a" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="0" y="2200"/>
+    </scene>
+    <scene sceneID="5b1-88-2f8">
+      <objects>
+        <viewController id="b2f-e4-40c" customClass="ShoppingListViewController" customModule="MealBook" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="b73-8c-ff9">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingredients you still need to buy." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="08b-98-fc2">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                <color key="textColor" name="MBTextSecondary"/>
+                <nil key="highlightedColor"/>
+              </label>
+              <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="480-c4-792">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <connections>
+                  <outlet property="dataSource" destination="b2f-e4-40c" id="39a-24-a52"/>
+                  <outlet property="delegate" destination="b2f-e4-40c" id="6e1-cb-373"/>
+                </connections>
+              </tableView>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your shopping list is empty. Open a recipe and tap “Add missing to shopping list”." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aa4-75-8ee">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                <color key="textColor" name="MBTextSecondary"/>
+                <nil key="highlightedColor"/>
+              </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="3a9-2c-7df"/>
+            <color key="backgroundColor" name="MBBackground"/>
+            <constraints>
+              <constraint firstItem="08b-98-fc2" firstAttribute="top" secondItem="3a9-2c-7df" secondAttribute="top" constant="4" id="261-31-439"/>
+              <constraint firstItem="08b-98-fc2" firstAttribute="leading" secondItem="3a9-2c-7df" secondAttribute="leading" constant="20" id="df8-f7-a62"/>
+              <constraint firstItem="3a9-2c-7df" firstAttribute="trailing" secondItem="08b-98-fc2" secondAttribute="trailing" constant="20" id="f1d-07-d6f"/>
+              <constraint firstItem="480-c4-792" firstAttribute="top" secondItem="08b-98-fc2" secondAttribute="bottom" constant="4" id="193-f7-86c"/>
+              <constraint firstItem="480-c4-792" firstAttribute="leading" secondItem="b73-8c-ff9" secondAttribute="leading" id="981-f3-435"/>
+              <constraint firstItem="b73-8c-ff9" firstAttribute="trailing" secondItem="480-c4-792" secondAttribute="trailing" id="0cb-b8-9a5"/>
+              <constraint firstItem="b73-8c-ff9" firstAttribute="bottom" secondItem="480-c4-792" secondAttribute="bottom" id="678-27-438"/>
+              <constraint firstItem="aa4-75-8ee" firstAttribute="top" secondItem="480-c4-792" secondAttribute="top" constant="40" id="967-af-34f"/>
+              <constraint firstItem="aa4-75-8ee" firstAttribute="leading" secondItem="3a9-2c-7df" secondAttribute="leading" constant="32" id="b41-36-63b"/>
+              <constraint firstItem="3a9-2c-7df" firstAttribute="trailing" secondItem="aa4-75-8ee" secondAttribute="trailing" constant="32" id="703-1c-3f2"/>
+            </constraints>
+          </view>
+          <navigationItem key="navigationItem" title="Shopping list" largeTitleDisplayMode="always" id="9c4-8d-6f0">
+            <barButtonItem key="rightBarButtonItem" title="Clear bought" id="866-ab-707">
+              <connections>
+                <action selector="clearBoughtTapped:" destination="b2f-e4-40c" id="d2e-7a-434"/>
+              </connections>
+            </barButtonItem>
+          </navigationItem>
+          <connections>
+            <outlet property="subtitleLabel" destination="08b-98-fc2" id="daf-80-404"/>
+            <outlet property="tableView" destination="480-c4-792" id="1c2-7d-d41"/>
+            <outlet property="emptyLabel" destination="aa4-75-8ee" id="80e-c2-74f"/>
+            <outlet property="clearBarButton" destination="866-ab-707" id="236-73-4f6"/>
+            <segue destination="951-da-6b7" kind="show" identifier="showMealDetail" id="abb-d1-05d"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="bef-db-95f" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="700" y="2200"/>
+    </scene>
+  </scenes>
+  <resources>
+    <image name="person" catalog="system" width="128" height="128"/>
+    <image name="heart" catalog="system" width="128" height="128"/>
+    <image name="heart.fill" catalog="system" width="128" height="128"/>
+    <image name="wifi.slash" catalog="system" width="128" height="128"/>
+    <image name="star" catalog="system" width="128" height="128"/>
+    <image name="checkmark" catalog="system" width="128" height="128"/>
+    <image name="chevron.right" catalog="system" width="128" height="128"/>
+    <image name="cart" catalog="system" width="128" height="128"/>
+    <namedColor name="MBBackground">
+      <color red="0.984314" green="0.968627" blue="0.949020" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="MBCard">
+      <color red="1.000000" green="1.000000" blue="1.000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="MBAccent">
+      <color red="0.760784" green="0.254902" blue="0.047059" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="MBAccentSoft">
+      <color red="0.992157" green="0.894118" blue="0.827451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="MBGreen">
+      <color red="0.184314" green="0.419608" blue="0.309804" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="MBTextPrimary">
+      <color red="0.121569" green="0.101961" blue="0.090196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="MBTextSecondary">
+      <color red="0.419608" green="0.384314" blue="0.356863" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="MBChip">
+      <color red="0.909804" green="0.937255" blue="0.917647" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="MBDivider">
+      <color red="0.929412" green="0.901961" blue="0.866667" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="MBImagePlaceholder">
+      <color red="0.913725" green="0.874510" blue="0.827451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+  </resources>
+</document>

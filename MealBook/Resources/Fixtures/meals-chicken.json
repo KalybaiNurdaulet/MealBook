@@ -1,0 +1,60 @@
+{
+ "meals": [
+  {
+   "strMeal": "Teriyaki Chicken Casserole",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg",
+   "idMeal": "52772",
+   "strArea": "Japanese",
+   "strCountry": "Japan"
+  },
+  {
+   "strMeal": "15-minute chicken & halloumi burgers",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/vdwloy1713225718.jpg",
+   "idMeal": "53085",
+   "strArea": "United States",
+   "strCountry": "United States"
+  },
+  {
+   "strMeal": "Ayam Percik",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/020z181619788503.jpg",
+   "idMeal": "53050",
+   "strArea": "Malaysian",
+   "strCountry": "Malaysia"
+  },
+  {
+   "strMeal": "Belgian Waterzooi Chicken",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/nmxec11782498644.jpg",
+   "idMeal": "53466",
+   "strArea": null,
+   "strCountry": "Belgium"
+  },
+  {
+   "strMeal": "Bengali Chicken Curry with Potatoes",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/9ya6o71780262651.jpg",
+   "idMeal": "53453",
+   "strArea": null,
+   "strCountry": "Bangladesh"
+  },
+  {
+   "strMeal": "Brown Stew Chicken",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/sypxpx1515365095.jpg",
+   "idMeal": "52940",
+   "strArea": "Jamaican",
+   "strCountry": "Jamaica"
+  },
+  {
+   "strMeal": "Chick-Fil-A Sandwich",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/sbx7n71587673021.jpg",
+   "idMeal": "53016",
+   "strArea": "United States",
+   "strCountry": "United States"
+  },
+  {
+   "strMeal": "Chicken & chorizo rice pot",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/fk80jp1763280767.jpg",
+   "idMeal": "53161",
+   "strArea": "Spanish",
+   "strCountry": "Spain"
+  }
+ ]
+}

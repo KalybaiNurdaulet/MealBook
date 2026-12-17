@@ -1,0 +1,259 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld items on your shopping list" : {
+
+    },
+    "%lld of %lld stars" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld stars"
+          }
+        }
+      }
+    },
+    "About" : {
+
+    },
+    "Add %lld missing to shopping list" : {
+
+    },
+    "Add note" : {
+
+    },
+    "Also %@" : {
+
+    },
+    "Any" : {
+
+    },
+    "Beef" : {
+
+    },
+    "Bought" : {
+
+    },
+    "Check your internet connection and try again." : {
+
+    },
+    "Chicken" : {
+
+    },
+    "Clear bought" : {
+
+    },
+    "Cooked" : {
+
+    },
+    "Cooked dishes" : {
+
+    },
+    "Couldn't save changes" : {
+
+    },
+    "Dessert" : {
+
+    },
+    "Difficulty: %@" : {
+
+    },
+    "Done" : {
+
+    },
+    "Double-tap to cross out or bring back" : {
+
+    },
+    "Easy" : {
+
+    },
+    "Edit note" : {
+
+    },
+    "Estimated time %@" : {
+
+    },
+    "Favorite: %@" : {
+
+    },
+    "Favorites" : {
+
+    },
+    "Hard" : {
+
+    },
+    "Have it" : {
+
+    },
+    "Home cook" : {
+
+    },
+    "Marks the dish as cooked and returns to the recipe" : {
+
+    },
+    "Medium" : {
+
+    },
+    "My note" : {
+
+    },
+    "Name" : {
+
+    },
+    "Needed" : {
+
+    },
+    "Next" : {
+
+    },
+    "No cooked dishes yet. Finish a recipe in cooking mode with Done to add it here." : {
+
+    },
+    "No favorites yet. Tap the heart on a recipe to save it." : {
+
+    },
+    "No note yet." : {
+
+    },
+    "No note yet. Save an idea for next time." : {
+
+    },
+    "Note" : {
+
+    },
+    "OK" : {
+
+    },
+    "Pause" : {
+
+    },
+    "Paused" : {
+
+    },
+    "Personal note" : {
+
+    },
+    "Please try again." : {
+
+    },
+    "Profile" : {
+
+    },
+    "Rated %lld of %lld stars" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Rated %1$lld of %2$lld stars"
+          }
+        }
+      }
+    },
+    "Recipe" : {
+
+    },
+    "Recipes" : {
+
+    },
+    "Recipes you want to come back to." : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove from favorites" : {
+
+    },
+    "Reset" : {
+
+    },
+    "Restart" : {
+
+    },
+    "Resume" : {
+
+    },
+    "Returns to the recipe" : {
+
+    },
+    "Save to favorites" : {
+
+    },
+    "Seafood" : {
+
+    },
+    "Shopping list" : {
+
+    },
+    "Similar dish" : {
+
+    },
+    "Something went wrong on our side. Please try again." : {
+
+    },
+    "Start" : {
+
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "This recipe has no steps yet." : {
+
+    },
+    "This recipe is no longer available." : {
+
+    },
+    "Time's up for step %lld" : {
+
+    },
+    "Time's up!" : {
+
+    },
+    "Timer · %lld min" : {
+
+    },
+    "To buy" : {
+
+    },
+    "You have everything" : {
+
+    },
+    "You like %@ food" : {
+
+    },
+    "Your favorite: %@" : {
+
+    },
+    "Your ratings and notes in one place." : {
+
+    },
+    "~%lld h" : {
+
+    },
+    "~%lld h %lld min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "~%1$lld h %2$lld min"
+          }
+        }
+      }
+    },
+    "~%lld min" : {
+
+    },
+    "✓ Cooked" : {
+
+    }
+  },
+  "version" : "1.0"
+}

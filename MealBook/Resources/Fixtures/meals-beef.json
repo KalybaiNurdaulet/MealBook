@@ -1,0 +1,46 @@
+{
+ "meals": [
+  {
+   "strMeal": "Algerian Kefta (Meatballs)",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/8rfd4q1764112993.jpg",
+   "idMeal": "53281",
+   "strArea": "Algerian",
+   "strCountry": "Algeria"
+  },
+  {
+   "strMeal": "Arepa Pabellón",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/13fg4j1764441982.jpg",
+   "idMeal": "53334",
+   "strArea": "Venezuela",
+   "strCountry": "Venezuela"
+  },
+  {
+   "strMeal": "Arepa pelua",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/jgl9qq1764437635.jpg",
+   "idMeal": "53329",
+   "strArea": "Venezuela",
+   "strCountry": "Venezuela"
+  },
+  {
+   "strMeal": "Asado",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/kgfh3q1763075438.jpg",
+   "idMeal": "53133",
+   "strArea": "Argentina",
+   "strCountry": "Argentina"
+  },
+  {
+   "strMeal": "Aussie Burgers",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/44bzep1761848278.jpg",
+   "idMeal": "53099",
+   "strArea": "Australian",
+   "strCountry": "Australia"
+  },
+  {
+   "strMeal": "Barbados Pepperpot",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/5tf8j11782236249.jpg",
+   "idMeal": "53457",
+   "strArea": null,
+   "strCountry": "Barbados"
+  }
+ ]
+}

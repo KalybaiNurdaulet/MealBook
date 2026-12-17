@@ -1,0 +1,46 @@
+{
+ "meals": [
+  {
+   "strMeal": "Æbleskiver",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/wkhg581762773124.jpg",
+   "idMeal": "53120",
+   "strArea": "Norway",
+   "strCountry": "Norway"
+  },
+  {
+   "strMeal": "Alfajores",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/a4kgf21763075288.jpg",
+   "idMeal": "53138",
+   "strArea": "Argentina",
+   "strCountry": "Argentina"
+  },
+  {
+   "strMeal": "Anzac biscuits",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/q47rkb1762324620.jpg",
+   "idMeal": "53111",
+   "strArea": "Australian",
+   "strCountry": "Australia"
+  },
+  {
+   "strMeal": "Apam balik",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/adxcbq1619787919.jpg",
+   "idMeal": "53049",
+   "strArea": "Malaysian",
+   "strCountry": "Malaysia"
+  },
+  {
+   "strMeal": "Apple & Blackberry Crumble",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/xvsurr1511719182.jpg",
+   "idMeal": "52893",
+   "strArea": "British",
+   "strCountry": "United Kingdom"
+  },
+  {
+   "strMeal": "Apple cake",
+   "strMealThumb": "https://www.themealdb.com/images/media/meals/c0gmo31766594751.jpg",
+   "idMeal": "53380",
+   "strArea": "Netherlands",
+   "strCountry": "Netherlands"
+  }
+ ]
+}
